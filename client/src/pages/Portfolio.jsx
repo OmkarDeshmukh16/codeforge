@@ -6,6 +6,9 @@ import LightningSystem from '../components/ui/LightningSystem';
 import rainbowImg from '../assets/rainbow_preschool.png';
 import gurukulImg from '../assets/gurukul_preschool.png';
 import oilShopImg from '../assets/oil_shop.png';
+import jantaJournalImg from '../assets/janta journal.jpeg';
+import facultyPortfolioImg from '../assets/faculty portfolio .jpeg';
+import vasunitiImg from '../assets/vasuniti.jpeg';
 import './Portfolio.css';
 
 const projects = [
@@ -45,9 +48,45 @@ const projects = [
     color: '#f59e0b',
     link: 'https://rudreshwarteludyog.com/',
   },
+  {
+    id: 4,
+    name: 'Janta Journal',
+    category: 'Media',
+    image: jantaJournalImg,
+    tech: ['React', 'Node.js', 'MongoDB', 'Express'],
+    problem: 'Needed a fast, dynamic digital news portal capable of delivering breaking stories, spotlight analysis, and live updates across categories.',
+    result: 'Launched a high-speed, mobile-friendly news platform with breaking ticker, live wire stream, category sections, and seamless reading experience.',
+    highlight: 'Live news & media portal',
+    color: '#ef4444',
+    link: 'https://jantajournal.in',
+  },
+  {
+    id: 5,
+    name: 'Prof. Sunil Yadav Portfolio',
+    category: 'Portfolio',
+    image: facultyPortfolioImg,
+    tech: ['React', 'Tailwind CSS', 'Framer Motion'],
+    problem: 'Needed a clean, professional academic portfolio to showcase 18+ years of teaching experience, subjects taught, and research publications.',
+    result: 'Built a modern, responsive faculty portfolio highlighting academic credentials, publications, and direct contact access for students and peers.',
+    highlight: 'Academic profile & publications hub',
+    color: '#2563eb',
+    link: 'https://sunilyadav.dypcoeifaculty.in/',
+  },
+  {
+    id: 6,
+    name: 'VasuNiti',
+    category: 'Business',
+    image: vasunitiImg,
+    tech: ['React', 'Tailwind CSS', 'Framer Motion', 'Node.js'],
+    problem: 'Needed a sleek, high-converting SaaS web presence to showcase educational software products for colleges and universities.',
+    result: 'Launched a modern product website highlighting outcome mapping, attainment analytics, accreditation compliance, and demo booking.',
+    highlight: 'EdTech SaaS platform showcase',
+    color: '#7c3aed',
+    link: 'https://vasuniti.com/',
+  },
 ];
 
-const filters = ['All', 'Preschool', 'Business'];
+const filters = ['All', 'Preschool', 'Business', 'Media', 'Portfolio'];
 
 const revealVariants = {
   hidden: { opacity: 0, y: 40, filter: 'blur(6px)' },

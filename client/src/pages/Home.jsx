@@ -16,6 +16,9 @@ import MagneticBtn from '../components/ui/MagneticBtn';
 import rainbowImg from '../assets/rainbow_preschool.png';
 import gurukulImg from '../assets/gurukul_preschool.png';
 import oilShopImg from '../assets/oil_shop.png';
+import jantaJournalImg from '../assets/janta journal.jpeg';
+import facultyPortfolioImg from '../assets/faculty portfolio .jpeg';
+import vasunitiImg from '../assets/vasuniti.jpeg';
 
 const services = [
   { icon: FiCode, title: 'Website Development', desc: 'Stunning, performant web apps built with modern frameworks.', badge: 'Most Popular', color: '#6c63ff' },
@@ -309,7 +312,10 @@ export default function Home() {
               { name: 'Rainbow Preschool', img: rainbowImg, result: '3x more admissions enquiries', color: '#6c63ff', tag: 'Preschool' },
               { name: 'Gurukul Preschool', img: gurukulImg, result: 'Full digital presence achieved', color: '#00d4aa', tag: 'Preschool' },
               { name: 'Rudreshwar Tel Udyog', img: oilShopImg, result: 'WhatsApp ordering enabled', color: '#f59e0b', tag: 'Business' },
-            ].map(({ name, img, result, color, tag }, idx) => (
+              { name: 'Janta Journal', img: jantaJournalImg, result: 'Live news & media portal', color: '#ef4444', tag: 'Media', link: 'https://jantajournal.in' },
+              { name: 'Prof. Sunil Yadav Portfolio', img: facultyPortfolioImg, result: 'Academic profile & publications hub', color: '#2563eb', tag: 'Portfolio', link: 'https://sunilyadav.dypcoeifaculty.in/' },
+              { name: 'VasuNiti', img: vasunitiImg, result: 'EdTech SaaS platform showcase', color: '#7c3aed', tag: 'Business', link: 'https://vasuniti.com/' },
+            ].map(({ name, img, result, color, tag, link }, idx) => (
               <motion.div
                 key={name}
                 className="portfolio-preview-card"
@@ -325,7 +331,13 @@ export default function Home() {
                   <span className="portfolio-preview-card__tag" style={{ background: color }}>{tag}</span>
                 </div>
                 <div className="portfolio-preview-card__body">
-                  <h4 className="portfolio-preview-card__name">{name}</h4>
+                  <h4 className="portfolio-preview-card__name">
+                    {link ? (
+                      <a href={link} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        {name} <FiExternalLink size={14} />
+                      </a>
+                    ) : name}
+                  </h4>
                   <p className="portfolio-preview-card__result" style={{ color }}>
                     <FiTrendingUp size={13} /> {result}
                   </p>
