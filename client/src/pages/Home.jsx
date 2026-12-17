@@ -19,6 +19,7 @@ import oilShopImg from '../assets/oil_shop.png';
 import jantaJournalImg from '../assets/janta journal.jpeg';
 import facultyPortfolioImg from '../assets/faculty portfolio .jpeg';
 import vasunitiImg from '../assets/vasuniti.jpeg';
+import schoolManagementImg from '../assets/school managemnet.jpeg';
 
 const services = [
   { icon: FiCode, title: 'Website Development', desc: 'Stunning, performant web apps built with modern frameworks.', badge: 'Most Popular', color: '#6c63ff' },
@@ -315,6 +316,7 @@ export default function Home() {
               { name: 'Janta Journal', img: jantaJournalImg, result: 'Live news & media portal', color: '#ef4444', tag: 'Media', link: 'https://jantajournal.in' },
               { name: 'Prof. Sunil Yadav Portfolio', img: facultyPortfolioImg, result: 'Academic profile & publications hub', color: '#2563eb', tag: 'Portfolio', link: 'https://sunilyadav.dypcoeifaculty.in/' },
               { name: 'VasuNiti', img: vasunitiImg, result: 'EdTech SaaS platform showcase', color: '#7c3aed', tag: 'Business', link: 'https://vasuniti.com/' },
+              { name: 'ShikshaNetra — School Management', img: schoolManagementImg, result: 'All-in-one school SaaS platform', color: '#d4af37', tag: 'Business', link: 'https://shikshanetra.netlify.app/#features' },
             ].map(({ name, img, result, color, tag, link }, idx) => (
               <motion.div
                 key={name}

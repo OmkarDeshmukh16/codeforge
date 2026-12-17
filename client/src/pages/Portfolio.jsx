@@ -9,6 +9,8 @@ import oilShopImg from '../assets/oil_shop.png';
 import jantaJournalImg from '../assets/janta journal.jpeg';
 import facultyPortfolioImg from '../assets/faculty portfolio .jpeg';
 import vasunitiImg from '../assets/vasuniti.jpeg';
+import schoolManagementImg from '../assets/school managemnet.jpeg';
+import intellXskillsImg from '../assets/intellXskills.png';
 import './Portfolio.css';
 
 const projects = [
@@ -28,7 +30,7 @@ const projects = [
     id: 2,
     name: 'Intellxskill Technologies',
     category: 'Business',
-    image: "",
+    image: intellXskillsImg,
     tech: ['React', 'MongoDB', 'Tailwind CSS', 'Framer Motion'],
     problem: 'Needed a modern, mobile-friendly website to showcase their curriculum and attract local families.',
     result: 'Fully mobile-responsive website launched with online enquiry system, courses, and blog section.',
@@ -83,6 +85,18 @@ const projects = [
     highlight: 'EdTech SaaS platform showcase',
     color: '#7c3aed',
     link: 'https://vasuniti.com/',
+  },
+  {
+    id: 7,
+    name: 'ShikshaNetra — School Management',
+    category: 'Business',
+    image: schoolManagementImg,
+    tech: ['React', 'Node.js', 'MongoDB', 'Express'],
+    problem: 'Indian schools needed a unified, easy-to-use digital platform to manage students, attendance, fees, reports, and certificates.',
+    result: 'Built a full-featured school management SaaS with live attendance tracking, fee ledger, automated report generation, and admin portal.',
+    highlight: 'All-in-one school SaaS platform',
+    color: '#d4af37',
+    link: 'https://shikshanetra.netlify.app/#features',
   },
 ];
 
