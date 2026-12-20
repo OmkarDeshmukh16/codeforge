@@ -1,0 +1,5 @@
+server/.env
+server/.mongo
+server/site.test.js
+server/local.js
+client/.env

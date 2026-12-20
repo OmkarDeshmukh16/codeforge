@@ -1,9 +1,11 @@
+import { useContent } from '../data/content';
 import { motion } from 'framer-motion';
 
 export default function WhatsAppBtn() {
+  const { whatsAppBtnPage: copy } = useContent();
   return (
     <motion.a
-      href="https://wa.me/919764781298?text=Hi%20CodeForge%20Solutions!%20I%20would%20like%20a%20free%20consultation."
+      href={"https://wa.me/" + copy.number + "?text=" + encodeURIComponent(copy.message)}
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-fab"
@@ -31,7 +33,7 @@ export default function WhatsAppBtn() {
       </svg>
 
       {/* Tooltip */}
-      <span className="whatsapp-fab__tooltip">Chat on WhatsApp</span>
+      <span className="whatsapp-fab__tooltip">{copy.tooltip}</span>
     </motion.a>
   );
 }

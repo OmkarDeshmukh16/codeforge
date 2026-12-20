@@ -1,14 +1,10 @@
+import { useContent } from '../data/content';
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import { request } from '../data/api';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiStar, FiSend, FiUser, FiAlertCircle, FiCheck, FiMessageSquare } from 'react-icons/fi';
+import { FiStar, FiSend, FiAlertCircle, FiCheck, FiMessageSquare } from 'react-icons/fi';
 import './Reviews.css';
 import LightningSystem from '../components/ui/LightningSystem';
-
-let API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api';
-if (API_BASE.endsWith('/')) API_BASE = API_BASE.slice(0, -1);
-if (!API_BASE.endsWith('/api')) API_BASE += '/api';
-const API = `${API_BASE}/reviews`;
 
 const initialForm = { name: '', role: '', rating: 0, message: '' };
 
@@ -61,16 +57,16 @@ function ReviewCard({ review, i }) {
 }
 
 export default function Reviews() {
+  const { reviewsPage: copy } = useContent();
   const [reviews, setReviews] = useState([]);
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [fetchError, setFetchError] = useState(false);
 
-  // Fetch from API (show seeds if API down)
   useEffect(() => {
-    axios.get(API)
-      .then(res => { if (res.data.data?.length) setReviews(res.data.data); })
+    request('/reviews')
+      .then(res => { if (res.data?.length) setReviews(res.data); })
       .catch(() => setFetchError(true));
   }, []);
 
@@ -82,31 +78,27 @@ export default function Reviews() {
     setStatus('loading');
     setError('');
     try {
-      const res = await axios.post(API, form);
-      setReviews(r => [res.data.data, ...r]);
+      const res = await request('/reviews', 'POST', form);
+      setReviews(r => [res.data, ...r]);
       setStatus('success');
       setForm(initialForm);
       setTimeout(() => setStatus('idle'), 3000);
     } catch {
-      // Add locally if API fails
-      const local = { ...form, _id: Date.now().toString(), createdAt: new Date().toISOString() };
-      setReviews(r => [local, ...r]);
-      setStatus('success');
-      setForm(initialForm);
-      setTimeout(() => setStatus('idle'), 3000);
+      setStatus('error');
+      setError('Your review could not be saved. Please try again.');
     }
   };
 
-  const avgRating = (reviews.reduce((a, r) => a + r.rating, 0) / reviews.length).toFixed(1);
+  const avgRating = reviews.length ? (reviews.reduce((a, r) => a + r.rating, 0) / reviews.length).toFixed(1) : '0.0';
 
   return (
     <div className="reviews-page">
       <section className="page-header">
         <LightningSystem active={true} />
         <div className="container">
-          <span className="section-badge">Community Reviews</span>
-          <h1>What Our Clients <span className="gradient-text">Think</span></h1>
-          <p>Real feedback from real clients. We are proud of every project we deliver.</p>
+          <span className="section-badge">{copy.badge}</span>
+          <h1>{copy.heading} <span className="gradient-text">{copy.emphasis}</span></h1>
+          <p>{copy.introduction}</p>
           <div className="reviews-rating-summary">
             <div className="reviews-avg">
               <span className="reviews-avg__num">{avgRating}</span>
@@ -129,8 +121,8 @@ export default function Reviews() {
             <div className="reviews-form-card__header">
               <div className="reviews-form-icon"><FiMessageSquare size={20} /></div>
               <div>
-                <h3>Share Your Experience</h3>
-                <p>Your review helps others make informed decisions.</p>
+                <h3>{copy.formHeading}</h3>
+                <p>{copy.formIntro}</p>
               </div>
             </div>
 
@@ -143,28 +135,28 @@ export default function Reviews() {
                   exit={{ opacity: 0, scale: 0.9 }}
                 >
                   <FiCheck size={24} />
-                  <span>Review submitted! Thank you!</span>
+                  <span>{copy.thankYou}</span>
                 </motion.div>
               )}
             </AnimatePresence>
 
             <form className="reviews-form" onSubmit={handleSubmit}>
               <div className="form-group">
-                <label className="form-label">Your Name *</label>
+                <label className="form-label">{copy.nameLabel}</label>
                 <input type="text" name="name" value={form.name} onChange={handleChange}
                   className="form-input" placeholder="John Doe" required />
               </div>
               <div className="form-group">
-                <label className="form-label">Your Role / Company</label>
+                <label className="form-label">{copy.roleLabel}</label>
                 <input type="text" name="role" value={form.role} onChange={handleChange}
                   className="form-input" placeholder="CEO, Acme Corp" />
               </div>
               <div className="form-group">
-                <label className="form-label">Your Rating *</label>
+                <label className="form-label">{copy.ratingLabel}</label>
                 <StarRating value={form.rating} onChange={r => setForm(f => ({ ...f, rating: r }))} />
               </div>
               <div className="form-group">
-                <label className="form-label">Your Review *</label>
+                <label className="form-label">{copy.messageLabel}</label>
                 <textarea name="message" value={form.message} onChange={handleChange}
                   className="form-textarea" placeholder="Tell us about your experience with CodeForge Solutions..."
                   rows={4} required />
@@ -175,8 +167,8 @@ export default function Reviews() {
               <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}
                 disabled={status === 'loading'}>
                 {status === 'loading'
-                  ? <><span className="spinner" /> Submitting...</>
-                  : <><FiSend /> Submit Review</>}
+                  ? <><span className="spinner" /> {copy.submitting}</>
+                  : <><FiSend /> {copy.submitButton}</>}
               </button>
             </form>
           </div>
@@ -185,9 +177,9 @@ export default function Reviews() {
         {/* Reviews Display */}
         <div className="reviews-display-col">
           <div className="reviews-display-header">
-            <h3>All Reviews <span className="reviews-count">{reviews.length}</span></h3>
+            <h3>{copy.allReviews} <span className="reviews-count">{reviews.length}</span></h3>
             {fetchError && (
-              <span className="reviews-info">Showing demo reviews. Connect backend for live data.</span>
+              <span className="reviews-info">Reviews could not be loaded. Please try again later.</span>
             )}
           </div>
           <div className="reviews-grid">

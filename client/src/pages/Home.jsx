@@ -1,11 +1,10 @@
+import { useContent } from '../data/content';
+import SiteIcon from '../components/SiteIcon';
+import { imageUrl } from '../data/images';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import {
-  FiArrowRight, FiMonitor, FiSmartphone, FiCode, FiBarChart2, FiLayers,
-  FiCheck, FiStar, FiChevronLeft, FiChevronRight, FiPlay, FiZap, FiExternalLink, FiTrendingUp,
-  FiSearch, FiShare2
-} from 'react-icons/fi';
+import { FiArrowRight, FiBarChart2, FiLayers, FiCheck, FiStar, FiChevronLeft, FiChevronRight, FiPlay, FiZap, FiExternalLink, FiTrendingUp } from 'react-icons/fi';
 import './Home.css';
 import LightningSystem, { ScrollLightning } from '../components/ui/LightningSystem';
 import TiltCard from '../components/ui/TiltCard';
@@ -13,48 +12,6 @@ import Counter from '../components/ui/Counter';
 import FloatingParticles from '../components/ui/FloatingParticles';
 import WordRotate from '../components/ui/WordRotate';
 import MagneticBtn from '../components/ui/MagneticBtn';
-import rainbowImg from '../assets/rainbow_preschool.png';
-import gurukulImg from '../assets/gurukul_preschool.png';
-import oilShopImg from '../assets/oil_shop.png';
-import jantaJournalImg from '../assets/janta journal.jpeg';
-import facultyPortfolioImg from '../assets/faculty portfolio .jpeg';
-import vasunitiImg from '../assets/vasuniti.jpeg';
-import schoolManagementImg from '../assets/school managemnet.jpeg';
-
-const services = [
-  { icon: FiCode, title: 'Website Development', desc: 'Stunning, performant web apps built with modern frameworks.', badge: 'Most Popular', color: '#6c63ff' },
-  { icon: FiSearch, title: 'SEO Optimization', desc: 'Optimize your website to rank higher on Google and attract more local customers.', badge: '', color: '#00d4aa' },
-  { icon: FiShare2, title: 'Social Media Handling', desc: 'Engage your audience and grow your brand presence across all social platforms.', badge: 'Trending', color: '#ff6b6b' },
-];
-
-const stats = [
-  { value: '10+', label: 'Projects Delivered', icon: '🚀' },
-  { value: '10+', label: 'Happy Clients', icon: '❤️' },
-  { value: '2+', label: 'Years Experience', icon: '⚡' },
-  { value: '100%', label: 'Client Satisfaction', icon: '🌟' },
-];
-
-const testimonials = [
-  {
-    name: 'Ganesh Sakhre Patil', role: 'Owner, Rudreshwar Tel Udyog, Latur',
-    text: 'CodeForge Solutions transformed our digital presence completely. Their team delivered an exceptional product that exceeded all expectations. Highly professional and innovative!',
-    rating: 5, avatar: 'RT', color: '#6c63ff'
-  },
-  {
-    name: 'Rupali Murhe', role: 'Founder, Rainbow PreSchool & Bunnyland preschool Talegaon Dabhade',
-    text: 'Working with CodeForge was a game-changer for our preschools. They understood our vision perfectly and built a scalable platform that grew with our business.',
-    rating: 5, avatar: 'LS', color: '#00d4aa'
-  },
-];
-
-const whyUs = [
-  'Fast Delivery',
-  'Affordable Pricing',
-  'Mobile Responsive',
-  'SEO Friendly',
-  'WhatsApp Support',
-  'Post-Launch Support',
-];
 
 /* ─── SECTION REVEAL ─── */
 const revealVariants = {
@@ -67,7 +24,9 @@ const revealVariants = {
 
 /* ─── MAIN HOME ─── */
 export default function Home() {
-  const [activeSlide, setActiveSlide] = useState(0);
+  const { homePage: copy, homeServices: services, stats, testimonials, projects, metrics } = useContent();
+  const [slide, setActiveSlide] = useState(0);
+  const activeSlide = slide % testimonials.length;
   const [heroLoaded, setHeroLoaded] = useState(false);
   const containerRef = useRef(null);
 
@@ -79,9 +38,9 @@ export default function Home() {
   const next = () => setActiveSlide(s => (s + 1) % testimonials.length);
 
   useEffect(() => {
-    const t = setInterval(next, 5000);
+    const t = setInterval(() => setActiveSlide(s => (s + 1) % testimonials.length), 5000);
     return () => clearInterval(t);
-  }, []);
+  }, [testimonials.length]);
 
   useEffect(() => {
     const timer = setTimeout(() => setHeroLoaded(true), 100);
@@ -134,34 +93,34 @@ export default function Home() {
             >
               <motion.div variants={revealVariants}>
                 <span className="section-badge section-badge--glow">
-                  <FiZap size={12} /> Welcome to the Future of Tech
+                  <FiZap size={12} /> {copy.welcome}
                 </span>
               </motion.div>
 
               <motion.h1 className="hero__title" variants={revealVariants} custom={1}>
-                We Build{' '}
+                {copy.heading}{' '}
                 <span className="gradient-text gradient-text--animated">
-                  <WordRotate words={['Websites', 'Web Apps', 'Mobile Apps', 'Online Stores', 'Digital Solutions']} />
+                  <WordRotate words={copy.words} />
                 </span>
                 <br />
-                <span className="hero__title-sub">That Help Businesses Get More Customers</span>
+                <span className="hero__title-sub">{copy.subheading}</span>
               </motion.h1>
 
               <motion.p className="hero__subtitle" variants={revealVariants} custom={2}>
-                We build fast, beautiful, mobile-friendly websites for schools, shops, and local businesses across India — so you get more enquiries, more calls, and more customers.
+                {copy.introduction}
               </motion.p>
 
               <motion.div className="hero__actions" variants={revealVariants} custom={3}>
                 <MagneticBtn to="/contact" className="btn btn-primary btn-lg btn--glow">
-                  Start a Project <FiArrowRight />
+                  {copy.primaryButton} <FiArrowRight />
                 </MagneticBtn>
                 <MagneticBtn to="/services" className="btn btn-outline hero__outline-btn btn-lg">
-                  <FiPlay size={16} /> Explore Services
+                  <FiPlay size={16} /> {copy.secondaryButton}
                 </MagneticBtn>
               </motion.div>
 
               <motion.div className="hero__trust" variants={revealVariants} custom={4}>
-                {['React', 'Node.js', 'AWS', 'MongoDB', 'Flutter'].map((t, i) => (
+                {copy.technologies.map((t, i) => (
                   <motion.span
                     key={t} className="trust-tag"
                     initial={{ opacity: 0, scale: 0.5 }}
@@ -233,9 +192,9 @@ export default function Home() {
 
                 <div className="hero__floating-badges">
                   {[
-                    { cls: 'floating-badge--1', icon: <FiCheck className="check" />, text: 'On-time Delivery', delay: 1.2 },
-                    { cls: 'floating-badge--2', icon: '⭐', text: '5.0 Rating', delay: 1.4 },
-                    { cls: 'floating-badge--3', icon: '🔒', text: 'Secure & Scalable', delay: 1.6 },
+                    { cls: 'floating-badge--1', icon: <FiCheck className="check" />, text: copy.delivery, delay: 1.2 },
+                    { cls: 'floating-badge--2', icon: '⭐', text: copy.ratingBadge, delay: 1.4 },
+                    { cls: 'floating-badge--3', icon: '🔒', text: copy.security, delay: 1.6 },
                   ].map(({ cls, icon, text, delay }) => (
                     <motion.div
                       key={text}
@@ -283,7 +242,9 @@ export default function Home() {
                 <TiltCard style={{ height: '100%', borderRadius: '1.5rem' }}>
                   <div className="stat-card__emoji">{icon}</div>
                   <div className="stat-card__value">
-                    <Counter target={num} suffix={suffix} />
+                    {num && Number.isSafeInteger(Number(num))
+                      ? <Counter key={value} target={num} suffix={suffix} />
+                      : value}
                   </div>
                   <div className="stat-card__label">{label}</div>
                   <div className="stat-card__glow" />
@@ -300,24 +261,16 @@ export default function Home() {
         <div className="container">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}
             variants={{ visible: { transition: { staggerChildren: 0.1 } } }}>
-            <motion.span className="section-badge section-badge--glow" variants={revealVariants}>Our Work</motion.span>
+            <motion.span className="section-badge section-badge--glow" variants={revealVariants}>{copy.portfolioBadge}</motion.span>
             <motion.h2 className="section-title" variants={revealVariants} custom={1}>
-              Projects That <span className="gradient-text gradient-text--animated">Deliver Results</span>
+              {copy.portfolioHeading} <span className="gradient-text gradient-text--animated">{copy.portfolioEmphasis}</span>
             </motion.h2>
             <motion.p className="section-subtitle" variants={revealVariants} custom={2}>
-              Real websites built for real businesses — see what we've delivered for our clients.
+              {copy.portfolioIntro}
             </motion.p>
           </motion.div>
           <div className="portfolio-preview__grid">
-            {[
-              { name: 'Rainbow Preschool', img: rainbowImg, result: '3x more admissions enquiries', color: '#6c63ff', tag: 'Preschool' },
-              { name: 'Gurukul Preschool', img: gurukulImg, result: 'Full digital presence achieved', color: '#00d4aa', tag: 'Preschool' },
-              { name: 'Rudreshwar Tel Udyog', img: oilShopImg, result: 'WhatsApp ordering enabled', color: '#f59e0b', tag: 'Business' },
-              { name: 'Janta Journal', img: jantaJournalImg, result: 'Live news & media portal', color: '#ef4444', tag: 'Media', link: 'https://jantajournal.in' },
-              { name: 'Prof. Sunil Yadav Portfolio', img: facultyPortfolioImg, result: 'Academic profile & publications hub', color: '#2563eb', tag: 'Portfolio', link: 'https://sunilyadav.dypcoeifaculty.in/' },
-              { name: 'VasuNiti', img: vasunitiImg, result: 'EdTech SaaS platform showcase', color: '#7c3aed', tag: 'Business', link: 'https://vasuniti.com/' },
-              { name: 'ShikshaNetra — School Management', img: schoolManagementImg, result: 'All-in-one school SaaS platform', color: '#d4af37', tag: 'Business', link: 'https://shikshanetra.netlify.app/#features' },
-            ].map(({ name, img, result, color, tag, link }, idx) => (
+            {projects.filter(project => project.showOnHome).map(({ name, image, highlight, color, category, link, linkLabel, linkOnHome }, idx) => (
               <motion.div
                 key={name}
                 className="portfolio-preview-card"
@@ -329,19 +282,19 @@ export default function Home() {
                 whileHover={{ y: -8 }}
               >
                 <div className="portfolio-preview-card__img-wrap">
-                  <img src={img} alt={name} className="portfolio-preview-card__img" loading="lazy" />
-                  <span className="portfolio-preview-card__tag" style={{ background: color }}>{tag}</span>
+                  <img src={imageUrl(image)} alt={name} className="portfolio-preview-card__img" loading="lazy" />
+                  <span className="portfolio-preview-card__tag" style={{ background: color }}>{category}</span>
                 </div>
                 <div className="portfolio-preview-card__body">
                   <h4 className="portfolio-preview-card__name">
-                    {link ? (
-                      <a href={link} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    {linkOnHome ? (
+                      <a href={link || imageUrl(image)} target="_blank" rel="noreferrer" title={linkLabel} style={{ color: 'inherit', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                         {name} <FiExternalLink size={14} />
                       </a>
                     ) : name}
                   </h4>
                   <p className="portfolio-preview-card__result" style={{ color }}>
-                    <FiTrendingUp size={13} /> {result}
+                    <FiTrendingUp size={13} /> {highlight}
                   </p>
                 </div>
                 <div className="portfolio-preview-card__bar" style={{ background: color }} />
@@ -350,7 +303,7 @@ export default function Home() {
           </div>
           <motion.div style={{ marginTop: '2.5rem' }} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={revealVariants}>
             <MagneticBtn to="/portfolio" className="btn btn-primary btn-lg btn--glow">
-              View All Projects <FiArrowRight />
+              {copy.portfolioButton} <FiArrowRight />
             </MagneticBtn>
           </motion.div>
         </div>
@@ -365,17 +318,17 @@ export default function Home() {
           <motion.div
             initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}
           >
-            <motion.span className="section-badge section-badge--glow" variants={revealVariants}>Our Expertise</motion.span>
+            <motion.span className="section-badge section-badge--glow" variants={revealVariants}>{copy.servicesBadge}</motion.span>
             <motion.h2 className="section-title" variants={revealVariants} custom={1}>
-              Services We <span className="gradient-text gradient-text--animated">Excel At</span>
+              {copy.servicesHeading} <span className="gradient-text gradient-text--animated">{copy.servicesEmphasis}</span>
             </motion.h2>
             <motion.p className="section-subtitle" variants={revealVariants} custom={2}>
-              From concept to deployment, we deliver end-to-end digital solutions tailored to your needs.
+              {copy.servicesIntro}
             </motion.p>
           </motion.div>
 
           <div className="grid-3">
-            {services.map(({ icon: Icon, title, desc, badge, color }, idx) => (
+            {services.map(({ icon, title, desc, badge, color }, idx) => (
               <motion.div
                 key={title}
                 initial="hidden"
@@ -401,12 +354,12 @@ export default function Home() {
                     whileHover={{ rotate: [0, -10, 10, 0], scale: 1.15 }}
                     transition={{ duration: 0.5 }}
                   >
-                    <Icon size={28} />
+                    <SiteIcon name={icon} size={28} />
                   </motion.div>
                   <h3>{title}</h3>
                   <p>{desc}</p>
                   <Link to="/services" className="service-preview-card__link">
-                    Learn more <FiArrowRight size={14} />
+                    {copy.learnMore} <FiArrowRight size={14} />
                   </Link>
                   {/* Bottom shimmer */}
                   <div className="card__shimmer" style={{ '--clr': color }} />
@@ -421,7 +374,7 @@ export default function Home() {
             variants={revealVariants}
           >
             <MagneticBtn to="/services" className="btn btn-primary btn-lg btn--glow">
-              View All Services <FiArrowRight />
+              {copy.servicesButton} <FiArrowRight />
             </MagneticBtn>
           </motion.div>
         </div>
@@ -440,16 +393,15 @@ export default function Home() {
             viewport={{ once: true, amount: 0.2 }}
             variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
           >
-            <motion.span className="section-badge section-badge--glow" variants={revealVariants}>Why Choose Us</motion.span>
+            <motion.span className="section-badge section-badge--glow" variants={revealVariants}>{copy.whyBadge}</motion.span>
             <motion.h2 variants={revealVariants} custom={1}>
-              Your Trusted <span className="gradient-text gradient-text--animated">Technology Partner</span>
+              {copy.whyHeading} <span className="gradient-text gradient-text--animated">{copy.whyEmphasis}</span>
             </motion.h2>
             <motion.p variants={revealVariants} custom={2} style={{ margin: '1rem 0 2rem' }}>
-              We don't just write code — we build relationships. With a passionate team and proven methodology,
-              we've helped 4+ businesses achieve their digital goals.
+              {copy.whyIntro}
             </motion.p>
             <div className="why-us__list">
-              {whyUs.map((item, i) => (
+              {copy.whyUs.map((item, i) => (
                 <motion.div
                   key={item}
                   className="why-us__item"
@@ -470,7 +422,7 @@ export default function Home() {
             </div>
             <motion.div variants={revealVariants} custom={8} style={{ marginTop: '2rem' }}>
               <MagneticBtn to="/about" className="btn btn-primary btn--glow">
-                About Our Company <FiArrowRight />
+                {copy.aboutButton} <FiArrowRight />
               </MagneticBtn>
             </motion.div>
           </motion.div>
@@ -491,16 +443,12 @@ export default function Home() {
                 >
                   <FiBarChart2 />
                 </motion.span>
-                {' '}Growth Focused
+                {' '}{copy.growthLabel}
               </div>
-              <h3>Delivering ROI,<br />Not Just Code</h3>
-              <p>Every solution we build is designed with your business outcomes in mind — measurable, scalable, and impactful.</p>
+              <h3>{copy.growthTitle}<br />{copy.growthSubtitle}</h3>
+              <p>{copy.growthIntro}</p>
               <div className="why-us__metrics">
-                {[
-                  { val: '3x', label: 'Average ROI' },
-                  { val: '60%', label: 'Cost Reduction' },
-                  { val: '40%', label: 'Faster Launch' },
-                ].map(({ val, label }, i) => (
+                {metrics.map(({ val, label }, i) => (
                   <motion.div
                     key={label}
                     className="metric metric--3d"
@@ -525,11 +473,11 @@ export default function Home() {
         <div className="container">
           <motion.p className="client-logos__label"
             initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
-            Trusted By
+            {copy.clientsLabel}
           </motion.p>
           <div className="client-logos__track-wrap">
             <div className="client-logos__track">
-              {['Rainbow Preschool', 'Gurukul Preschool', 'Rudreshwar Tel Udyog', 'Rainbow Preschool', 'Gurukul Preschool', 'Rudreshwar Tel Udyog'].map((name, i) => (
+              {copy.clientNames.map((name, i) => (
                 <div key={i} className="client-logo-pill">{name}</div>
               ))}
             </div>
@@ -544,9 +492,9 @@ export default function Home() {
             initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}
             variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
           >
-            <motion.span className="section-badge section-badge--glow" variants={revealVariants}>Client Stories</motion.span>
+            <motion.span className="section-badge section-badge--glow" variants={revealVariants}>{copy.testimonialsBadge}</motion.span>
             <motion.h2 className="section-title" variants={revealVariants} custom={1}>
-              What Our <span className="gradient-text gradient-text--animated">Clients Say</span>
+              {copy.testimonialsHeading} <span className="gradient-text gradient-text--animated">{copy.testimonialsEmphasis}</span>
             </motion.h2>
           </motion.div>
 
@@ -623,7 +571,7 @@ export default function Home() {
             variants={revealVariants}
           >
             <Link to="/reviews" className="btn btn-outline btn--glow-outline">
-              Read All Reviews <FiArrowRight />
+              {copy.reviewsButton} <FiArrowRight />
             </Link>
           </motion.div>
         </div>
@@ -655,20 +603,20 @@ export default function Home() {
           </motion.div>
 
           <motion.h2 variants={revealVariants} custom={1}>
-            Ready to Build Something{' '}
-            <span className="gradient-text gradient-text--animated">Amazing?</span>
+            {copy.ctaHeading}{' '}
+            <span className="gradient-text gradient-text--animated">{copy.ctaEmphasis}</span>
           </motion.h2>
 
           <motion.p variants={revealVariants} custom={2}>
-            Let's turn your idea into a world-class product. Get a free consultation today.
+            {copy.ctaIntro}
           </motion.p>
 
           <motion.div className="cta-section__actions" variants={revealVariants} custom={3}>
             <MagneticBtn to="/contact" className="btn btn-white btn-lg btn--glow-white">
-              Get Free Consultation <FiArrowRight />
+              {copy.ctaButton} <FiArrowRight />
             </MagneticBtn>
             <MagneticBtn to="/services" className="btn btn-lg cta-outline">
-              View Services
+              {copy.ctaSecondary}
             </MagneticBtn>
           </motion.div>
         </motion.div>

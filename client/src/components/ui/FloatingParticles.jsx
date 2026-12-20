@@ -1,9 +1,16 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 
 export default function FloatingParticles() {
+  const [particles] = useState(() => Array.from({ length: 30 }, () => ({
+    y: -30 - Math.random() * 40,
+    x: (Math.random() - 0.5) * 30,
+    duration: 3 + Math.random() * 4,
+    delay: Math.random() * 3,
+  })));
   return (
     <div className="hero__particles" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}>
-      {[...Array(30)].map((_, i) => (
+      {particles.map(({ x, y, duration, delay }, i) => (
         <motion.div
           key={i}
           className="particle"
@@ -19,15 +26,15 @@ export default function FloatingParticles() {
             top: `calc(20% + (${i} % 5) * 12%)`
           }}
           animate={{
-            y: [0, -30 - Math.random() * 40, 0],
-            x: [0, (Math.random() - 0.5) * 30, 0],
+            y: [0, y, 0],
+            x: [0, x, 0],
             opacity: [0.3, 0.9, 0.3],
             scale: [1, 1.3, 1],
           }}
           transition={{
-            duration: 3 + Math.random() * 4,
+            duration,
             repeat: Infinity,
-            delay: Math.random() * 3,
+            delay,
             ease: 'easeInOut',
           }}
         />

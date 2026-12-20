@@ -1,0 +1,1175 @@
+{
+  "homePage": {
+    "welcome": "Welcome to the Future of Tech",
+    "heading": "We Build",
+    "subheading": "That Help Businesses Get More Customers",
+    "introduction": "We build fast, beautiful, mobile-friendly websites for schools, shops, and local businesses across India — so you get more enquiries, more calls, and more customers.",
+    "primaryButton": "Start a Project",
+    "secondaryButton": "Explore Services",
+    "portfolioBadge": "Our Work",
+    "portfolioHeading": "Projects That",
+    "portfolioEmphasis": "Deliver Results",
+    "portfolioIntro": "Real websites built for real businesses — see what we've delivered for our clients.",
+    "portfolioButton": "View All Projects",
+    "servicesBadge": "Our Expertise",
+    "servicesHeading": "Services We",
+    "servicesEmphasis": "Excel At",
+    "servicesIntro": "From concept to deployment, we deliver end-to-end digital solutions tailored to your needs.",
+    "learnMore": "Learn more",
+    "servicesButton": "View All Services",
+    "whyBadge": "Why Choose Us",
+    "whyHeading": "Your Trusted",
+    "whyEmphasis": "Technology Partner",
+    "whyIntro": "We don't just write code — we build relationships. With a passionate team and proven methodology, we've helped 4+ businesses achieve their digital goals.",
+    "aboutButton": "About Our Company",
+    "growthLabel": "Growth Focused",
+    "growthTitle": "Delivering ROI,",
+    "growthSubtitle": "Not Just Code",
+    "growthIntro": "Every solution we build is designed with your business outcomes in mind — measurable, scalable, and impactful.",
+    "clientsLabel": "Trusted By",
+    "testimonialsBadge": "Client Stories",
+    "testimonialsHeading": "What Our",
+    "testimonialsEmphasis": "Clients Say",
+    "reviewsButton": "Read All Reviews",
+    "ctaHeading": "Ready to Build Something",
+    "ctaEmphasis": "Amazing?",
+    "ctaIntro": "Let's turn your idea into a world-class product. Get a free consultation today.",
+    "ctaButton": "Get Free Consultation",
+    "ctaSecondary": "View Services",
+    "whyUs": [
+      "Fast Delivery",
+      "Affordable Pricing",
+      "Mobile Responsive",
+      "SEO Friendly",
+      "WhatsApp Support",
+      "Post-Launch Support"
+    ],
+    "words": [
+      "Websites",
+      "Web Apps",
+      "Mobile Apps",
+      "Online Stores",
+      "Digital Solutions"
+    ],
+    "technologies": [
+      "React",
+      "Node.js",
+      "AWS",
+      "MongoDB",
+      "Flutter"
+    ],
+    "clientNames": [
+      "Rainbow Preschool",
+      "Gurukul Preschool",
+      "Rudreshwar Tel Udyog",
+      "Rainbow Preschool",
+      "Gurukul Preschool",
+      "Rudreshwar Tel Udyog"
+    ],
+    "delivery": "On-time Delivery",
+    "ratingBadge": "5.0 Rating",
+    "security": "Secure & Scalable"
+  },
+  "homeServices": [
+    {
+      "icon": "FiCode",
+      "title": "Website Development",
+      "desc": "Stunning, performant web apps built with modern frameworks.",
+      "badge": "Most Popular",
+      "color": "#6c63ff"
+    },
+    {
+      "icon": "FiSearch",
+      "title": "SEO Optimization",
+      "desc": "Optimize your website to rank higher on Google and attract more local customers.",
+      "badge": "",
+      "color": "#00d4aa"
+    },
+    {
+      "icon": "FiShare2",
+      "title": "Social Media Handling",
+      "desc": "Engage your audience and grow your brand presence across all social platforms.",
+      "badge": "Trending",
+      "color": "#ff6b6b"
+    }
+  ],
+  "stats": [
+    {
+      "value": "10+",
+      "label": "Projects Delivered",
+      "icon": "🚀"
+    },
+    {
+      "value": "10+",
+      "label": "Happy Clients",
+      "icon": "❤️"
+    },
+    {
+      "value": "2+",
+      "label": "Years Experience",
+      "icon": "⚡"
+    },
+    {
+      "value": "100%",
+      "label": "Client Satisfaction",
+      "icon": "🌟"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Ganesh Sakhre Patil",
+      "role": "Owner, Rudreshwar Tel Udyog, Latur",
+      "text": "CodeForge Solutions transformed our digital presence completely. Their team delivered an exceptional product that exceeded all expectations. Highly professional and innovative!",
+      "rating": 5,
+      "avatar": "RT",
+      "color": "#6c63ff"
+    },
+    {
+      "name": "Rupali Murhe",
+      "role": "Founder, Rainbow PreSchool & Bunnyland preschool Talegaon Dabhade",
+      "text": "Working with CodeForge was a game-changer for our preschools. They understood our vision perfectly and built a scalable platform that grew with our business.",
+      "rating": 5,
+      "avatar": "LS",
+      "color": "#00d4aa"
+    }
+  ],
+  "metrics": [
+    {
+      "val": "3x",
+      "label": "Average ROI"
+    },
+    {
+      "val": "60%",
+      "label": "Cost Reduction"
+    },
+    {
+      "val": "40%",
+      "label": "Faster Launch"
+    }
+  ],
+  "portfolioPage": {
+    "badge": "Our Work",
+    "heading": "Projects That",
+    "emphasis": "Deliver Results",
+    "introduction": "Real websites, real businesses, real outcomes. Here's what we've built for our clients.",
+    "challenge": "Challenge",
+    "result": "Result",
+    "ctaBadge": "Start Your Project",
+    "ctaHeading": "Ready to Build Your",
+    "ctaEmphasis": "Dream Website?",
+    "ctaIntro": "Join our happy clients. We build fast, beautiful, mobile-friendly websites that help your business get more customers.",
+    "ctaButton": "Get Free Consultation",
+    "ctaSecondary": "View Pricing"
+  },
+  "projects": [
+    {
+      "id": 1,
+      "name": "Rainbow Preschool",
+      "category": "Preschool",
+      "image": "rainbow_preschool.png",
+      "tech": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Express"
+      ],
+      "problem": "The school had no online presence and was losing admissions to competitors with websites.",
+      "result": "Online enquiries increased significantly. Parents could now find the school on Google and submit admission forms digitally.",
+      "highlight": "3x more admissions enquiries",
+      "color": "#6c63ff",
+      "link": "https://bunnylandpreschool-talegaon-dabhade.com/",
+      "linkLabel": "",
+      "showOnHome": true,
+      "showInPortfolio": true,
+      "linkOnHome": false
+    },
+    {
+      "id": 10,
+      "name": "Gurukul Preschool",
+      "category": "Preschool",
+      "image": "gurukul_preschool.png",
+      "tech": [],
+      "problem": "",
+      "result": "",
+      "highlight": "Full digital presence achieved",
+      "color": "#00d4aa",
+      "link": "",
+      "linkLabel": "",
+      "showOnHome": true,
+      "showInPortfolio": false,
+      "linkOnHome": false
+    },
+    {
+      "id": 2,
+      "name": "Intellxskill Technologies",
+      "category": "Business",
+      "image": "intellXskills.png",
+      "tech": [
+        "React",
+        "MongoDB",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "problem": "Needed a modern, mobile-friendly website to showcase their curriculum and attract local families.",
+      "result": "Fully mobile-responsive website launched with online enquiry system, courses, and blog section.",
+      "highlight": "Full digital presence",
+      "color": "#00d4aa",
+      "link": "https://www.intellxskill.in",
+      "linkLabel": "",
+      "showOnHome": false,
+      "showInPortfolio": true,
+      "linkOnHome": false
+    },
+    {
+      "id": 3,
+      "name": "Rudreshwar Tel Udyog",
+      "category": "Business",
+      "image": "oil_shop.png",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "WhatsApp API"
+      ],
+      "problem": "Local oil business wanted to take orders online and build brand credibility.",
+      "result": "Professional business website with product showcase and direct WhatsApp ordering, helping reach a wider market.",
+      "highlight": "WhatsApp ordering enabled",
+      "color": "#f59e0b",
+      "link": "https://rudreshwarteludyog.com/",
+      "linkLabel": "",
+      "showOnHome": true,
+      "showInPortfolio": true,
+      "linkOnHome": false
+    },
+    {
+      "id": 4,
+      "name": "Janta Journal",
+      "category": "Media",
+      "image": "janta journal.jpeg",
+      "tech": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Express"
+      ],
+      "problem": "Needed a fast, dynamic digital news portal capable of delivering breaking stories, spotlight analysis, and live updates across categories.",
+      "result": "Launched a high-speed, mobile-friendly news platform with breaking ticker, live wire stream, category sections, and seamless reading experience.",
+      "highlight": "Live news & media portal",
+      "color": "#ef4444",
+      "link": "https://jantajournal.in",
+      "linkLabel": "",
+      "showOnHome": true,
+      "showInPortfolio": true,
+      "linkOnHome": true
+    },
+    {
+      "id": 5,
+      "name": "Prof. Sunil Yadav Portfolio",
+      "category": "Portfolio",
+      "image": "faculty portfolio .jpeg",
+      "tech": [
+        "React",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "problem": "Needed a clean, professional academic portfolio to showcase 18+ years of teaching experience, subjects taught, and research publications.",
+      "result": "Built a modern, responsive faculty portfolio highlighting academic credentials, publications, and direct contact access for students and peers.",
+      "highlight": "Academic profile & publications hub",
+      "color": "#2563eb",
+      "link": "https://sunilyadav.dypcoeifaculty.in/",
+      "linkLabel": "",
+      "showOnHome": true,
+      "showInPortfolio": true,
+      "linkOnHome": true
+    },
+    {
+      "id": 6,
+      "name": "VasuNiti",
+      "category": "Business",
+      "image": "vasuniti.jpeg",
+      "tech": [
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Node.js"
+      ],
+      "problem": "Needed a sleek, high-converting SaaS web presence to showcase educational software products for colleges and universities.",
+      "result": "Launched a modern product website highlighting outcome mapping, attainment analytics, accreditation compliance, and demo booking.",
+      "highlight": "EdTech SaaS platform showcase",
+      "color": "#7c3aed",
+      "link": "https://vasuniti.com/",
+      "linkLabel": "",
+      "showOnHome": true,
+      "showInPortfolio": true,
+      "linkOnHome": true
+    },
+    {
+      "id": 7,
+      "name": "ShikshaNetra — School Management",
+      "category": "Business",
+      "image": "school managemnet.jpeg",
+      "tech": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Express"
+      ],
+      "problem": "Indian schools needed a unified, easy-to-use digital platform to manage students, attendance, fees, reports, and certificates.",
+      "result": "Built a full-featured school management SaaS with live attendance tracking, fee ledger, automated report generation, and admin portal.",
+      "highlight": "All-in-one school SaaS platform",
+      "color": "#d4af37",
+      "link": "https://shikshanetra.netlify.app/#features",
+      "linkLabel": "",
+      "showOnHome": true,
+      "showInPortfolio": true,
+      "linkOnHome": true
+    },
+    {
+      "id": 8,
+      "name": "MealBook",
+      "category": "Business",
+      "image": "mealbook.jpg",
+      "tech": [
+        "React",
+        "Node.js",
+        "MySQL",
+        "Socket.IO"
+      ],
+      "problem": "Canteen operators needed to manage orders, payments and pickups during peak hours without long queues at the counter.",
+      "result": "Kitchen staff see orders in real time and verify QR tokens at pickup. Customers can pre-order, pay online and track their meals.",
+      "highlight": "Meal pre-orders & QR pickup",
+      "color": "#fb923c",
+      "link": "https://mealbook.in/",
+      "linkLabel": "",
+      "showOnHome": true,
+      "showInPortfolio": true,
+      "linkOnHome": true
+    },
+    {
+      "id": 9,
+      "name": "Dynamic Website Portal",
+      "category": "Education",
+      "image": "dynamic-website-portal.jpg",
+      "tech": [
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "MySQL"
+      ],
+      "problem": "Schools and colleges needed a way to keep notices, timetables and admissions information current without editing web pages by hand.",
+      "result": "Staff can publish updates and manage admission enquiries from one dashboard. College teams can also review and publish NAAC documents.",
+      "highlight": "Campus updates & admissions",
+      "color": "#60a5fa",
+      "link": "",
+      "linkLabel": "View Screenshot",
+      "showOnHome": true,
+      "showInPortfolio": true,
+      "linkOnHome": true
+    }
+  ],
+  "teamPage": {
+    "badge": "Our People",
+    "heading": "Meet Our",
+    "emphasis": "Expert Team",
+    "introduction": "Behind every great product is a great team. Meet the brilliant minds driving innovation at CodeForge Solutions.",
+    "hiringBadge": "We're Hiring!",
+    "hiringHeading": "Want to Join Our",
+    "hiringEmphasis": "Team?",
+    "hiringIntro": "We're always looking for talented engineers, designers, and problem-solvers to join us on our mission.",
+    "roleStatus": "Open",
+    "applyButton": "Apply Now",
+    "openRoles": [
+      "Full Stack Developer",
+      "React Native Developer",
+      "DevOps Engineer"
+    ],
+    "careersEmail": "officialporas@gmail.com"
+  },
+  "team": [
+    {
+      "name": "Omkar Deshmukh",
+      "portfolio": "https://omkardeshmukhportfolio.vercel.app/",
+      "role": "Software Engineer",
+      "initials": "OD",
+      "color": "#2563eb",
+      "bio": "Full-stack architect with 3+ years of experience. Passionate about Machine learning, specialising in NLP and computer vision.",
+      "skills": [
+        "MERN",
+        "Python",
+        "AI",
+        "ML",
+        "NLP"
+      ],
+      "linkedin": "https://www.linkedin.com/in/omkar-deshmukh-631992251/",
+      "twitter": "https://x.com/omraje_com",
+      "github": "https://github.com/OmkarDeshmukh16",
+      "email": "omkardeshmukh394@gmail.com"
+    },
+    {
+      "name": "Janhavi Birajdar",
+      "portfolio": "https://janhavibirajdar.dypcoeiincubationcentre.com/",
+      "role": "UI/UX Designer",
+      "initials": "JB",
+      "color": "#d97706",
+      "bio": "Award-winning UX designer with a passion for pixel-perfect interfaces and user-centered design. Creates experiences users love.",
+      "skills": [
+        "UI/UX",
+        "Animations",
+        "Design Systems",
+        "Motion"
+      ],
+      "linkedin": "https://www.linkedin.com/in/janhavi-birajdar-24a2a23b8/",
+      "twitter": "#",
+      "github": "https://github.com/JanhaviBirajdar",
+      "email": "janhavibirajdar23@gmail.com"
+    },
+    {
+      "name": "Sanskar Dumbre",
+      "portfolio": "https://dumbresanskar.vercel.app/",
+      "role": "Software Engineer",
+      "initials": "SD",
+      "color": "#7c3aed",
+      "bio": "Software Engineer with 2+ years of experience developing full-stack web applications. Sanskar builds mobile-friendly React interfaces, designs REST APIs using Node.js, and manages MongoDB databases. His work on MealBook combines digital pre-ordering, real-time kitchen updates, and QR-based pickup. He also explores machine learning, NLP, and computer vision.",
+      "skills": [
+        "Node.js",
+        "React.js",
+        "MongoDB",
+        "Rest APIs"
+      ],
+      "linkedin": "https://www.linkedin.com/in/sanskar-dumbre-a60404354/",
+      "twitter": "#",
+      "github": "https://github.com/dumbresanskar20",
+      "email": "dumbresanskar23@gmail.com"
+    },
+    {
+      "name": "Shreyash Nikam",
+      "portfolio": "https://shreyash-nikam-portfoilo-tau.vercel.app/",
+      "role": "Full-stack Developer",
+      "initials": "SN",
+      "color": "#7c3aed",
+      "bio": "Passionate Full-Stack Developer with hands-on experience in building modern, responsive, and user-friendly web applications. Experienced in developing real-world projects, implementing innovative solutions, and collaborating with teams to build scalable and efficient applications. Always eager to explore emerging technologies and continuously improve development skills.",
+      "skills": [
+        "Node.js",
+        "React.js",
+        "MongoDB",
+        "Rest APIs"
+      ],
+      "linkedin": "https://www.linkedin.com/in/shreyash-nikam-30b5b5304/",
+      "twitter": "#",
+      "github": "https://github.com/shreyashnikam98",
+      "email": "shreyashnikam100@gmail.com"
+    },
+    {
+      "name": "Kalyani Darekar",
+      "portfolio": "https://my-portfolio-mu-green-96.vercel.app/",
+      "role": "Full-stack Developer",
+      "initials": "KD",
+      "color": "#059669",
+      "bio": ". Published researcher with industry experience at top tech companies.",
+      "skills": [
+        "Python / TensorFlow",
+        "NLP",
+        "Computer Vision",
+        "Data Science"
+      ],
+      "linkedin": "https://www.linkedin.com/in/kalyani-darekar-7a43b72a2/",
+      "twitter": "#",
+      "github": "https://github.com/KalyaniDarekar",
+      "email": "kalyanidarekar@gmail.com"
+    },
+    {
+      "name": "Puja Davghat",
+      "portfolio": "https://pujad.dypcoeiincubationcentre.com/",
+      "role": "Full-stack Developer",
+      "initials": "PD",
+      "color": "#c62155",
+      "bio": "Passionate Full-Stack Developer with hands-on experience in building modern, responsive, and user-friendly web applications. Experienced in developing real-world projects, implementing innovative solutions, and collaborating with teams to build scalable and efficient applications. Always eager to explore emerging technologies and continuously improve development skills.",
+      "skills": [
+        "Node.js",
+        "React.js",
+        "MongoDB",
+        "Rest APIs"
+      ],
+      "linkedin": "https://www.linkedin.com/in/shreyash-nikam-30b5b5304/",
+      "twitter": "#",
+      "github": "https://github.com/shreyashnikam98",
+      "email": "davghatpooja@gmail.com"
+    }
+  ],
+  "aboutPage": {
+    "badge": "Our Story",
+    "heading": "About",
+    "emphasis": "CodeForge Solutions",
+    "introduction": "We are a passionate team of technologists, designers, and strategists building digital excellence since 2026.",
+    "storyBadge": "Who We Are",
+    "storyHeading": "Building Digital",
+    "storyEmphasis": "Excellence Since 2026",
+    "story": "CodeForge Solutions was founded with a clear vision: to bridge the gap between cutting-edge technology and business value. What started as a small team of passionate developers has grown into a full-service digital agency trusted by startups and enterprises alike.",
+    "teamStory": "Today, we're a team of specialists in software engineering, cloud architecture, Web development, UI/UX design, and AI — all working together to bring your digital vision to life.",
+    "contactButton": "Work With Us",
+    "teamButton": "Meet the Team",
+    "valuesBadge": "Our Values",
+    "valuesHeading": "What",
+    "valuesEmphasis": "Drives Us",
+    "valuesIntro": "These principles guide every decision, every line of code, and every client relationship.",
+    "timelineBadge": "Our Journey",
+    "timelineHeading": "Milestones That",
+    "timelineEmphasis": "Define Us",
+    "ctaHeading": "Ready to Start Your",
+    "ctaEmphasis": "Digital Journey?",
+    "ctaIntro": "Let's discuss how CodeForge Solutions can help you achieve your business goals.",
+    "ctaButton": "Get In Touch",
+    "ctaSecondary": "Our Services"
+  },
+  "values": [
+    {
+      "icon": "FiTarget",
+      "title": "Mission-Driven",
+      "desc": "We solve real problems with technology that makes a measurable difference for our clients."
+    },
+    {
+      "icon": "FiEye",
+      "title": "Innovation First",
+      "desc": "Always exploring new technologies and approaches to deliver the best solutions."
+    },
+    {
+      "icon": "FiHeart",
+      "title": "Client-Centric",
+      "desc": "Your success is our success. We build long-term partnerships, not just projects."
+    },
+    {
+      "icon": "FiAward",
+      "title": "Excellence",
+      "desc": "We hold ourselves to the highest standards of quality, performance, and reliability."
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2025",
+      "title": "Started Freelancing",
+      "desc": "Began freelance web development, building my first websites for clients and learning by doing."
+    },
+    {
+      "year": "2025",
+      "title": "Local Business Websites",
+      "desc": "Built websites for local schools and small businesses in Pune, helping them establish their online presence."
+    },
+    {
+      "year": "2026",
+      "title": "Founded CodeForge Solutions",
+      "desc": "Founded the agency to help more businesses grow online through modern websites and digital solutions."
+    }
+  ],
+  "aboutStats": [
+    {
+      "icon": "FiUsers",
+      "value": "5",
+      "label": "Team Members"
+    },
+    {
+      "icon": "FiGlobe",
+      "value": "1",
+      "label": "Countries Served"
+    },
+    {
+      "icon": "FiTrendingUp",
+      "value": "12+",
+      "label": "Projects Done"
+    },
+    {
+      "icon": "FiAward",
+      "value": "1+",
+      "label": "Years Active"
+    }
+  ],
+  "contactPage": {
+    "badge": "Get In Touch",
+    "heading": "Let's",
+    "emphasis": "Talk",
+    "introduction": "Have a project in mind or just want to say hello? We'd love to hear from you.",
+    "formHeading": "Send Us a",
+    "formEmphasis": "Message",
+    "formIntro": "Fill out the form and we'll get back to you within 24 hours.",
+    "successHeading": "Message Sent!",
+    "successMessage": "Thank you for reaching out. We'll get back to you within 24 hours.",
+    "anotherMessage": "Send Another Message",
+    "nameLabel": "Full Name *",
+    "emailLabel": "Email Address *",
+    "phoneLabel": "Phone Number",
+    "subjectLabel": "Subject",
+    "selectSubject": "Select a subject",
+    "messageLabel": "Your Message *",
+    "sending": "Sending...",
+    "submitButton": "Get Free Consultation",
+    "locationName": "CodeForge Solutions HQ",
+    "address": "Near DYPCOE&I, Varale, Pune",
+    "city": "Maharashtra 410507, India",
+    "mapButton": "Open in Maps",
+    "subjects": [
+      "Web Development Project",
+      "Mobile App Development",
+      "AI / ML Project",
+      "UI/UX Design",
+      "Frontend Development",
+      "Backend/Database Development",
+      "Cloud Solutions",
+      "General Inquiry"
+    ],
+    "mapUrl": "https://maps.google.com"
+  },
+  "contactInfo": [
+    {
+      "icon": "FiMapPin",
+      "title": "Visit Us",
+      "lines": [
+        "Near DYPCOE&I, Varale",
+        "Pune, Maharashtra 410507",
+        "India"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "icon": "FiPhone",
+      "title": "Call Us",
+      "lines": [
+        "+91 9764781298"
+      ],
+      "color": "#7c3aed"
+    },
+    {
+      "icon": "FiMail",
+      "title": "Email Us",
+      "lines": [
+        "officialporas@gmail.com",
+        "omkardeshmukh394@gmail.com"
+      ],
+      "color": "#059669"
+    },
+    {
+      "icon": "FiClock",
+      "title": "Business Hours",
+      "lines": [
+        "Monday – Friday: 9AM – 7PM",
+        "Saturday: 10AM – 4PM",
+        "Sunday: Remote"
+      ],
+      "color": "#d97706"
+    }
+  ],
+  "pricingPage": {
+    "badge": "Simple Pricing",
+    "heading": "Transparent",
+    "emphasis": "Pricing",
+    "introduction": "No hidden fees. No surprises. Just honest pricing for quality websites.",
+    "popularBadge": "Most Popular",
+    "startButton": "Get Started",
+    "whatsAppButton": "WhatsApp Us",
+    "note": "💡 All prices are exclusive of hosting & domain fees (approx. ₹3,000–₹5,000/year). Custom requirements?",
+    "noteLink": "Let's talk →",
+    "faqBadge": "FAQ",
+    "faqHeading": "Common",
+    "faqEmphasis": "Questions",
+    "ctaHeading": "Still Have Questions?",
+    "ctaEmphasis": "Let's Talk!",
+    "ctaIntro": "Message us on WhatsApp and get a custom quote within minutes.",
+    "ctaButton": "WhatsApp Us Now",
+    "ctaSecondary": "Send Enquiry"
+  },
+  "plans": [
+    {
+      "name": "Starter",
+      "tagline": "Perfect for small businesses",
+      "price": "₹9,999",
+      "priceNote": "one-time",
+      "color": "#00d4aa",
+      "popular": false,
+      "features": [
+        {
+          "text": "Up to 10 pages",
+          "included": true
+        },
+        {
+          "text": "Mobile responsive design",
+          "included": true
+        },
+        {
+          "text": "Contact form",
+          "included": true
+        },
+        {
+          "text": "WhatsApp button",
+          "included": true
+        },
+        {
+          "text": "Basic SEO setup",
+          "included": true
+        },
+        {
+          "text": "6 month support",
+          "included": true
+        },
+        {
+          "text": "Custom domain setup",
+          "included": true
+        },
+        {
+          "text": "CMS / Admin panel",
+          "included": false
+        },
+        {
+          "text": "Blog or news section",
+          "included": false
+        },
+        {
+          "text": "Advanced SEO & analytics",
+          "included": false
+        },
+        {
+          "text": "Custom animations",
+          "included": false
+        }
+      ]
+    },
+    {
+      "name": "Growth",
+      "tagline": "Most popular for growing businesses",
+      "price": "₹19,999",
+      "priceNote": "one-time",
+      "color": "#7c3aed",
+      "popular": true,
+      "features": [
+        {
+          "text": "Up to 15 pages",
+          "included": true
+        },
+        {
+          "text": "Mobile responsive design",
+          "included": true
+        },
+        {
+          "text": "Contact form + enquiry system",
+          "included": true
+        },
+        {
+          "text": "WhatsApp button",
+          "included": true
+        },
+        {
+          "text": "Advanced SEO setup",
+          "included": true
+        },
+        {
+          "text": "6 months support",
+          "included": true
+        },
+        {
+          "text": "Custom domain & hosting help",
+          "included": true
+        },
+        {
+          "text": "CMS / Admin panel",
+          "included": true
+        },
+        {
+          "text": "Blog or news section",
+          "included": true
+        },
+        {
+          "text": "Analytics dashboard",
+          "included": true
+        },
+        {
+          "text": "Custom animations",
+          "included": false
+        }
+      ]
+    },
+    {
+      "name": "Premium",
+      "tagline": "Full-stack web app for ambitious brands",
+      "price": "₹35,999",
+      "priceNote": "starting at",
+      "color": "#ff6b6b",
+      "popular": false,
+      "features": [
+        {
+          "text": "Unlimited pages",
+          "included": true
+        },
+        {
+          "text": "Mobile responsive design",
+          "included": true
+        },
+        {
+          "text": "Full enquiry / booking system",
+          "included": true
+        },
+        {
+          "text": "WhatsApp + chat integration",
+          "included": true
+        },
+        {
+          "text": "Complete SEO + Google Ads setup",
+          "included": true
+        },
+        {
+          "text": "6 months support",
+          "included": true
+        },
+        {
+          "text": "Custom domain & hosting",
+          "included": true
+        },
+        {
+          "text": "Custom admin dashboard",
+          "included": true
+        },
+        {
+          "text": "Blog + portfolio + gallery",
+          "included": true
+        },
+        {
+          "text": "Advanced analytics",
+          "included": true
+        },
+        {
+          "text": "Premium animations & 3D effects",
+          "included": true
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How long does it take to build a website?",
+      "a": "A Starter website is typically delivered in 5–7 days. A Growth website takes 10–14 days, and Premium projects are scoped individually, usually 3–5 weeks."
+    },
+    {
+      "q": "What do I need to get started?",
+      "a": "Just reach out via WhatsApp or our contact form. We'll discuss your requirements, collect your logo/content, and get started immediately after a small advance payment."
+    },
+    {
+      "q": "Do you offer EMI or installment payment?",
+      "a": "Yes! We offer a 50% advance + 50% on delivery payment structure. For Premium projects, we can split into 3 milestones."
+    },
+    {
+      "q": "Will my website be mobile-friendly?",
+      "a": "Absolutely. Every website we build is 100% mobile-responsive and tested across different screen sizes and devices."
+    },
+    {
+      "q": "Can I update the website myself after it`s built?",
+      "a": "Yes, Growth and Premium plans include a CMS panel so you can update content, add blog posts, and upload photos yourself — no coding needed."
+    },
+    {
+      "q": "Do you provide hosting and domain?",
+      "a": "We help you set up hosting and domain. Hosting costs are separate (usually ₹3,000–₹5,000/year for basic, more for cloud hosting). We guide you through the entire process."
+    }
+  ],
+  "servicesPage": {
+    "badge": "What We Do",
+    "heading": "Our",
+    "emphasis": "Services",
+    "introduction": "Full-spectrum technology services to power your digital transformation, from ideation to launch and beyond.",
+    "quoteButton": "Get Quote",
+    "processBadge": "How We Work",
+    "processHeading": "Our",
+    "processEmphasis": "Development Process",
+    "processIntro": "A proven, agile methodology that ensures quality and on-time delivery every time.",
+    "ctaHeading": "Let's Build Something",
+    "ctaEmphasis": "Great Together",
+    "ctaIntro": "Not sure which service you need? Let's have a free 30-minute consultation to find out.",
+    "ctaButton": "Schedule Free Call"
+  },
+  "services": [
+    {
+      "icon": "FiCode",
+      "title": "Web Development",
+      "color": "#2563eb",
+      "desc": "Build fast, secure, and fully responsive custom websites engineered for maximum performance. We develop scalable single-page applications, robust e-commerce solutions, and custom web portals that engage visitors and boost conversions.",
+      "features": [
+        "Custom React & Next.js Development",
+        "Mobile-First Responsive Design",
+        "Page Speed & Code Optimization",
+        "Secure APIs & Headless CMS Integration"
+      ],
+      "badge": "Most Popular"
+    },
+    {
+      "icon": "FiSearch",
+      "title": "Search Engine Optimization (SEO)",
+      "color": "#be185d",
+      "desc": "Dominate search engine results pages, outrank competitors, and drive continuous high-intent organic traffic to your business. Our data-backed SEO strategies focus on keyword dominance, local search visibility, and high-authority page growth.",
+      "features": [
+        "On-Page SEO & Content Strategy",
+        "Technical SEO Audits & Auditing",
+        "Local SEO & Google Business Growth",
+        "High-Quality Backlink Building"
+      ],
+      "badge": "Top Choice"
+    },
+    {
+      "icon": "FiVideo",
+      "title": "Professional Video Editing",
+      "color": "#7c3aed",
+      "desc": "Captivate your audience with high-converting, cinematic-quality video production. We craft engaging social media reels, premium corporate promo videos, high-retention vlogs, and custom AI animated sequences designed to boost brand awareness.",
+      "features": [
+        "Social Reels, TikToks & YouTube Shorts",
+        "Corporate & Event Promo Videos",
+        "AI Animation & Motion Graphics",
+        "Professional Audio & Color Grading"
+      ],
+      "badge": "Trending"
+    },
+    {
+      "icon": "FiLayers",
+      "title": "UI/UX Design",
+      "color": "#d97706",
+      "desc": "Convert visits into sales with beautiful, user-centered interface designs. We conduct user research, build high-fidelity wireframes, and design scalable, premium layouts that elevate your brand and ensure seamless customer navigation.",
+      "features": [
+        "User Research & Wireframing",
+        "High-Fidelity Figma Prototypes",
+        "Scalable UI Design Systems",
+        "Conversion-Rate Optimized Interfaces"
+      ],
+      "badge": "Expert Rated"
+    },
+    {
+      "icon": "FiMessageSquare",
+      "title": "AI Chatbot Integration",
+      "color": "#059669",
+      "desc": "Streamline customer support and automate lead capture 24/7. We integrate advanced AI assistants powered by OpenAI, Gemini, or custom NLP models directly into your systems to answer queries instantly and qualify potential leads.",
+      "features": [
+        "Custom AI Assistant Programming",
+        "24/7 Intelligent Customer Support",
+        "Automated Lead Capture & Routing",
+        "CRM & Analytics Dashboard Sync"
+      ],
+      "badge": "Smart Tech"
+    },
+    {
+      "icon": "FiRefreshCw",
+      "title": "Website Redesign",
+      "color": "#dc2626",
+      "desc": "Modernize your online presence and turn your slow website into a high-performance sales machine. We upgrade outdated web designs, improve speed performance, fix unresponsive layouts, and align your site with modern user expectations.",
+      "features": [
+        "Outdated Design & Layout Modernization",
+        "Performance & Speed Optimization",
+        "Mobile-Responsive Layout Revamp",
+        "Modern Security Standards Upgrade"
+      ],
+      "badge": "ROI Focused"
+    },
+    {
+      "icon": "FiShare2",
+      "title": "Social Media Management",
+      "color": "#0ea5e9",
+      "desc": "Build an active online community and consistently grow your brand's digital authority. We formulate content strategies, design striking posts, schedule weekly updates, and run targeted ad campaigns to maximize social engagement.",
+      "features": [
+        "Strategic Content Creation & Scheduling",
+        "Stunning Custom Social Graphics",
+        "Targeted Lead & Brand Ads",
+        "Audience Growth & Performance Reports"
+      ],
+      "badge": "High Growth"
+    },
+    {
+      "icon": "FiEye",
+      "title": "Virtual Tour Video Creation",
+      "color": "#0891b2",
+      "desc": "Bring your physical locations online with immersive, high-definition virtual tours. Perfect for real estate, hotels, schools, and offices, our walk-through tours give virtual buyers and visitors an interactive, realistic 360-degree preview.",
+      "features": [
+        "High-Definition 360° Walkthroughs",
+        "Interactive Navigation & Embeds",
+        "Drone & Aerial View Integration",
+        "Optimized for Seamless Web Loading"
+      ],
+      "badge": "Premium"
+    }
+  ],
+  "process": [
+    {
+      "step": "01",
+      "title": "Discovery",
+      "desc": "We understand your business, goals, and technical requirements."
+    },
+    {
+      "step": "02",
+      "title": "Design",
+      "desc": "Wireframes, prototypes, and architecture planning."
+    },
+    {
+      "step": "03",
+      "title": "Develop",
+      "desc": "Agile development with weekly demos and updates."
+    },
+    {
+      "step": "04",
+      "title": "Deploy",
+      "desc": "Thorough testing, deployment, and launch support."
+    },
+    {
+      "step": "05",
+      "title": "Support",
+      "desc": "Ongoing maintenance, monitoring, and feature updates."
+    }
+  ],
+  "reviewsPage": {
+    "badge": "Community Reviews",
+    "heading": "What Our Clients",
+    "emphasis": "Think",
+    "introduction": "Real feedback from real clients. We are proud of every project we deliver.",
+    "formHeading": "Share Your Experience",
+    "formIntro": "Your review helps others make informed decisions.",
+    "thankYou": "Review submitted! Thank you!",
+    "nameLabel": "Your Name *",
+    "roleLabel": "Your Role / Company",
+    "ratingLabel": "Your Rating *",
+    "messageLabel": "Your Review *",
+    "submitting": "Submitting...",
+    "submitButton": "Submit Review",
+    "allReviews": "All Reviews"
+  },
+  "footerPage": {
+    "newsletterTitle": "Stay Updated with CodeForge",
+    "newsletterIntro": "Get the latest tech insights and company news delivered to your inbox.",
+    "subscribeButton": "Subscribe",
+    "brand": "Code",
+    "accent": "Forge",
+    "suffix": "Solutions",
+    "tagline": "Building tomorrow's digital solutions today. We craft innovative software that drives business growth.",
+    "contactTitle": "Contact Info",
+    "address": "Near DYPCOE&I, Varale,",
+    "city": "Pune, Maharashtra 410507",
+    "primaryEmail": "officialporas@gmail.com",
+    "secondaryEmail": "omkardeshmukh394@gmail.com",
+    "copyright": "CodeForge Solutions. All rights reserved.",
+    "credit": "Designed & Built with ❤️ in India",
+    "phone": "+91 9764781298",
+    "phoneLink": "+919764781298",
+    "primaryEmailLink": "officialporash@gmail.com"
+  },
+  "footerCompany": [
+    {
+      "label": "Home",
+      "to": "/"
+    },
+    {
+      "label": "About Us",
+      "to": "/about"
+    },
+    {
+      "label": "Our Team",
+      "to": "/team"
+    },
+    {
+      "label": "Reviews",
+      "to": "/reviews"
+    }
+  ],
+  "footerServices": [
+    {
+      "label": "Web Development",
+      "to": "/services"
+    },
+    {
+      "label": "Mobile Apps",
+      "to": "/services"
+    },
+    {
+      "label": "Cloud Solutions",
+      "to": "/services"
+    },
+    {
+      "label": "AI & ML",
+      "to": "/services"
+    },
+    {
+      "label": "UI/UX Design",
+      "to": "/services"
+    }
+  ],
+  "footerSupport": [
+    {
+      "label": "Contact Us",
+      "to": "/contact"
+    },
+    {
+      "label": "FAQs",
+      "to": "/contact"
+    },
+    {
+      "label": "Privacy Policy",
+      "to": "/"
+    },
+    {
+      "label": "Terms of Service",
+      "to": "/"
+    }
+  ],
+  "socials": [
+    {
+      "icon": "FiLinkedin",
+      "href": "#",
+      "label": "LinkedIn"
+    },
+    {
+      "icon": "FiTwitter",
+      "href": "#",
+      "label": "Twitter"
+    },
+    {
+      "icon": "FiInstagram",
+      "href": "#",
+      "label": "Instagram"
+    },
+    {
+      "icon": "FiGithub",
+      "href": "#",
+      "label": "GitHub"
+    }
+  ],
+  "navbarPage": {
+    "brand": "Code",
+    "accent": "Forge",
+    "action": "Get Started"
+  },
+  "navLinks": [
+    {
+      "to": "/",
+      "label": "Home"
+    },
+    {
+      "to": "/about",
+      "label": "About"
+    },
+    {
+      "to": "/portfolio",
+      "label": "Portfolio"
+    },
+    {
+      "to": "/services",
+      "label": "Services"
+    },
+    {
+      "to": "/team",
+      "label": "Team"
+    },
+    {
+      "to": "/pricing",
+      "label": "Pricing"
+    },
+    {
+      "to": "/reviews",
+      "label": "Reviews"
+    },
+    {
+      "to": "/contact",
+      "label": "Contact"
+    }
+  ],
+  "whatsAppBtnPage": {
+    "tooltip": "Chat on WhatsApp",
+    "number": "919764781298",
+    "message": "Hi CodeForge Solutions! I would like a free consultation."
+  }
+}

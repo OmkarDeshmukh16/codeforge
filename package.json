@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "local": "npm run build && npm --prefix server run local",
+    "start": "npm --prefix server start",
     "build": "cd client && npm run build"
   }
 }

@@ -1,52 +1,42 @@
+import { useContent } from '../data/content';
+import { useState } from 'react';
+import { request } from '../data/api';
+import SiteIcon from '../components/SiteIcon';
 import { Link } from 'react-router-dom';
-import { FiCode, FiMail, FiPhone, FiMapPin, FiLinkedin, FiTwitter, FiFacebook, FiInstagram, FiGithub, FiArrowRight } from 'react-icons/fi';
+import { FiCode, FiMail, FiPhone, FiMapPin, FiArrowRight } from 'react-icons/fi';
 import './Footer.css';
 
-const footerLinks = {
-  Company: [
-    { label: 'Home', to: '/' },
-    { label: 'About Us', to: '/about' },
-    { label: 'Our Team', to: '/team' },
-    { label: 'Reviews', to: '/reviews' },
-  ],
-  Services: [
-    { label: 'Web Development', to: '/services' },
-    { label: 'Mobile Apps', to: '/services' },
-    { label: 'Cloud Solutions', to: '/services' },
-    { label: 'AI & ML', to: '/services' },
-    { label: 'UI/UX Design', to: '/services' },
-  ],
-  Support: [
-    { label: 'Contact Us', to: '/contact' },
-    { label: 'FAQs', to: '/contact' },
-    { label: 'Privacy Policy', to: '/' },
-    { label: 'Terms of Service', to: '/' },
-  ],
-};
-
-const socials = [
-  { icon: FiLinkedin, href: '#', label: 'LinkedIn' },
-  { icon: FiTwitter, href: '#', label: 'Twitter' },
-  { icon: FiInstagram, href: '#', label: 'Instagram' },
-  { icon: FiGithub, href: '#', label: 'GitHub' },
-];
-
 export default function Footer() {
+  const { footerPage: copy, footerCompany, footerServices, footerSupport, socials } = useContent();
+  const [subscription, setSubscription] = useState('');
+  async function subscribe(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setSubscription('Saving…');
+    try {
+      await request('/newsletter', 'POST', { email: form.elements.email.value });
+      form.reset();
+      setSubscription('You’re subscribed.');
+    } catch {
+      setSubscription('Could not subscribe. Please try again.');
+    }
+  }
   return (
     <footer className="footer">
       {/* Newsletter CTA */}
       <div className="footer__newsletter">
         <div className="container footer__newsletter-inner">
           <div>
-            <h3>Stay Updated with CodeForge</h3>
-            <p>Get the latest tech insights and company news delivered to your inbox.</p>
+            <h3>{copy.newsletterTitle}</h3>
+            <p>{copy.newsletterIntro}</p>
           </div>
-          <form className="footer__newsletter-form" onSubmit={e => e.preventDefault()}>
-            <input type="email" placeholder="Enter your email address" className="footer__newsletter-input" required />
-            <button type="submit" className="btn btn-primary">
-              Subscribe <FiArrowRight />
+          <form className="footer__newsletter-form" onSubmit={subscribe}>
+            <input type="email" name="email" aria-label="Newsletter email" placeholder="Enter your email address" className="footer__newsletter-input" required />
+            <button type="submit" disabled={subscription === 'Saving…'} className="btn btn-primary">
+              {copy.subscribeButton} <FiArrowRight />
             </button>
           </form>
+          {subscription && <span role="status">{subscription}</span>}
         </div>
       </div>
 
@@ -58,22 +48,22 @@ export default function Footer() {
               <div className="logo-icon">
                 <FiCode />
               </div>
-              <span>Code<span className="logo-accent">Forge</span> Solutions</span>
+              <span>{copy.brand}<span className="logo-accent">{copy.accent}</span> {copy.suffix}</span>
             </Link>
             <p className="footer__tagline">
-              Building tomorrow's digital solutions today. We craft innovative software that drives business growth.
+              {copy.tagline}
             </p>
             <div className="footer__socials">
-              {socials.map(({ icon: Icon, href, label }) => (
+              {socials.map(({ icon, href, label }) => (
                 <a key={label} href={href} aria-label={label} className="footer__social-link">
-                  <Icon size={16} />
+                  <SiteIcon name={icon} size={16} />
                 </a>
               ))}
             </div>
           </div>
 
           {/* Links */}
-          {Object.entries(footerLinks).map(([heading, links]) => (
+          {Object.entries({ Company: footerCompany, Services: footerServices, Support: footerSupport }).map(([heading, links]) => (
             <div key={heading} className="footer__col">
               <h4 className="footer__col-title">{heading}</h4>
               <ul className="footer__col-links">
@@ -88,21 +78,21 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="footer__col">
-            <h4 className="footer__col-title">Contact Info</h4>
+            <h4 className="footer__col-title">{copy.contactTitle}</h4>
             <ul className="footer__contact-list">
               <li>
                 <FiMapPin className="contact-icon" />
-                <span>Near DYPCOE&I, Varale,<br />Pune, Maharashtra 410507</span>
+                <span>{copy.address}<br />{copy.city}</span>
               </li>
               <li>
                 <FiPhone className="contact-icon" />
-                <a href="tel:+919764781298">+91 9764781298</a>
+                <a href={"tel:" + copy.phoneLink}>{copy.phone}</a>
 
               </li>
               <li>
                 <FiMail className="contact-icon" />
-                <a href="mailto:officialporash@gmail.com">officialporas@gmail.com</a>
-                <a href="mailto:omkardeshmukh394@gmail.com">omkardeshmukh394@gmail.com</a>
+                <a href={"mailto:" + copy.primaryEmailLink}>{copy.primaryEmail}</a>
+                <a href={"mailto:" + copy.secondaryEmail}>{copy.secondaryEmail}</a>
               </li>
             </ul>
           </div>
@@ -111,8 +101,8 @@ export default function Footer() {
 
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
-          <p>&copy; {new Date().getFullYear()} CodeForge Solutions. All rights reserved.</p>
-          <p>Designed &amp; Built with ❤️ in India</p>
+          <p>&copy; {new Date().getFullYear()} {copy.copyright}</p>
+          <p>{copy.credit}</p>
         </div>
       </div>
     </footer>

@@ -2,11 +2,15 @@
   "framework": "vite",
   "buildCommand": "cd client && npm run build",
   "outputDirectory": "client/dist",
-  "installCommand": "cd client && npm install",
+  "installCommand": "npm ci --prefix client && npm ci --prefix server --omit=dev",
   "git": {
     "deploymentEnabled": true
   },
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"

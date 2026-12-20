@@ -1028,5 +1028,6 @@
 }
 @media (max-width: 600px) {
   .portfolio-preview__grid { grid-template-columns: 1fr; }
+  .portfolio-preview-card__img-wrap { height: auto; aspect-ratio: 16 / 9; max-height: 180px; }
 }
 

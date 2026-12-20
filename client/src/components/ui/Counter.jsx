@@ -6,13 +6,14 @@ export default function Counter({ target, suffix = '' }) {
   const observed = useRef(false);
 
   useEffect(() => {
+    let timer;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !observed.current) {
         observed.current = true;
         const num = parseInt(target);
         const step = Math.ceil(num / 60);
         let current = 0;
-        const timer = setInterval(() => {
+        timer = setInterval(() => {
           current = Math.min(current + step, num);
           setCount(current);
           if (current >= num) clearInterval(timer);
@@ -20,7 +21,11 @@ export default function Counter({ target, suffix = '' }) {
       }
     }, { threshold: 0.5 });
     if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    return () => {
+      clearInterval(timer);
+      observer.disconnect();
+      observed.current = false;
+    };
   }, [target]);
 
   return <span ref={ref}>{count}{suffix}</span>;

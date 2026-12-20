@@ -1,39 +1,16 @@
+import { useContent } from '../data/content';
+import SiteIcon from '../components/SiteIcon';
 import { useState } from 'react';
-import axios from 'axios';
+import { request } from '../data/api';
 import { motion } from 'framer-motion';
-import { FiMapPin, FiPhone, FiMail, FiClock, FiSend, FiCheck, FiAlertCircle } from 'react-icons/fi';
+import { FiMapPin, FiSend, FiCheck, FiAlertCircle } from 'react-icons/fi';
 import './Contact.css';
 import LightningSystem from '../components/ui/LightningSystem';
 
-const contactInfo = [
-  {
-    icon: FiMapPin, title: 'Visit Us',
-    lines: ['Near DYPCOE&I, Varale', 'Pune, Maharashtra 410507', 'India'],
-    color: '#2563eb'
-  },
-  {
-    icon: FiPhone, title: 'Call Us',
-    lines: ['+91 9764781298'],
-    color: '#7c3aed'
-  },
-  {
-    icon: FiMail, title: 'Email Us',
-    lines: ['officialporas@gmail.com', 'omkardeshmukh394@gmail.com'],
-    color: '#059669'
-  },
-  {
-    icon: FiClock, title: 'Business Hours',
-    lines: ['Monday – Friday: 9AM – 7PM', 'Saturday: 10AM – 4PM', 'Sunday: Remote'],
-    color: '#d97706'
-  },
-];
-
 const initialForm = { name: '', email: '', phone: '', subject: '', message: '' };
-let API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api';
-if (API_BASE.endsWith('/')) API_BASE = API_BASE.slice(0, -1);
-if (!API_BASE.endsWith('/api')) API_BASE += '/api';
 
 export default function Contact() {
+  const { contactPage: copy, contactInfo } = useContent();
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [error, setError] = useState('');
@@ -45,7 +22,7 @@ export default function Contact() {
     setStatus('loading');
     setError('');
     try {
-      await axios.post(`${API_BASE}/contact`, form);
+      await request('/contact', 'POST', form);
       setStatus('success');
       setForm(initialForm);
     } catch {
@@ -59,9 +36,9 @@ export default function Contact() {
       <section className="page-header">
         <LightningSystem active={true} />
         <div className="container">
-          <span className="section-badge">Get In Touch</span>
-          <h1>Let's <span className="gradient-text">Talk</span></h1>
-          <p>Have a project in mind or just want to say hello? We'd love to hear from you.</p>
+          <span className="section-badge">{copy.badge}</span>
+          <h1>{copy.heading} <span className="gradient-text">{copy.emphasis}</span></h1>
+          <p>{copy.introduction}</p>
         </div>
       </section>
 
@@ -69,7 +46,7 @@ export default function Contact() {
       <section className="contact-info-section section">
         <div className="container">
           <div className="contact-info-grid">
-            {contactInfo.map(({ icon: Icon, title, lines, color }) => (
+            {contactInfo.map(({ icon, title, lines, color }) => (
               <motion.div
                 key={title}
                 className="contact-info-card"
@@ -80,7 +57,7 @@ export default function Contact() {
                 whileHover={{ y: -5 }}
               >
                 <div className="contact-info-card__icon" style={{ '--c': color }}>
-                  <Icon size={22} />
+                  <SiteIcon name={icon} size={22} />
                 </div>
                 <h4>{title}</h4>
                 {lines.map((line, i) => <p key={i}>{line}</p>)}
@@ -102,24 +79,24 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
           >
             <div className="contact-form-header">
-              <h2>Send Us a <span className="gradient-text">Message</span></h2>
-              <p>Fill out the form and we'll get back to you within 24 hours.</p>
+              <h2>{copy.formHeading} <span className="gradient-text">{copy.formEmphasis}</span></h2>
+              <p>{copy.formIntro}</p>
             </div>
 
             {status === 'success' ? (
               <div className="contact-success">
                 <div className="contact-success__icon"><FiCheck size={32} /></div>
-                <h3>Message Sent!</h3>
-                <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                <h3>{copy.successHeading}</h3>
+                <p>{copy.successMessage}</p>
                 <button className="btn btn-primary" onClick={() => setStatus('idle')}>
-                  Send Another Message
+                  {copy.anotherMessage}
                 </button>
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit}>
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">Full Name *</label>
+                    <label className="form-label">{copy.nameLabel}</label>
                     <input
                       type="text" name="name" value={form.name}
                       onChange={handleChange} className="form-input"
@@ -127,7 +104,7 @@ export default function Contact() {
                     />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Email Address *</label>
+                    <label className="form-label">{copy.emailLabel}</label>
                     <input
                       type="email" name="email" value={form.email}
                       onChange={handleChange} className="form-input"
@@ -137,7 +114,7 @@ export default function Contact() {
                 </div>
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">Phone Number</label>
+                    <label className="form-label">{copy.phoneLabel}</label>
                     <input
                       type="tel" name="phone" value={form.phone}
                       onChange={handleChange} className="form-input"
@@ -145,22 +122,15 @@ export default function Contact() {
                     />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Subject</label>
+                    <label className="form-label">{copy.subjectLabel}</label>
                     <select name="subject" value={form.subject} onChange={handleChange} className="form-select">
-                      <option value="">Select a subject</option>
-                      <option>Web Development Project</option>
-                      <option>Mobile App Development</option>
-                      <option>AI / ML Project</option>
-                      <option>UI/UX Design</option>
-                      <option>Frontend Development</option>
-                      <option>Backend/Database Development</option>
-                      <option>Cloud Solutions</option>
-                      <option>General Inquiry</option>
+                      <option value="">{copy.selectSubject}</option>
+                      {copy.subjects.map(subject => <option key={subject}>{subject}</option>)}
                     </select>
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Your Message *</label>
+                  <label className="form-label">{copy.messageLabel}</label>
                   <textarea
                     name="message" value={form.message}
                     onChange={handleChange} className="form-textarea"
@@ -180,8 +150,8 @@ export default function Contact() {
                   style={{ width: '100%', justifyContent: 'center' }}
                 >
                   {status === 'loading'
-                    ? <><span className="spinner" /> Sending...</>
-                    : <><FiSend /> Get Free Consultation</>
+                    ? <><span className="spinner" /> {copy.sending}</>
+                    : <><FiSend /> {copy.submitButton}</>
                   }
                 </button>
               </form>
@@ -206,17 +176,17 @@ export default function Contact() {
                   <div className="map-ripple map-ripple--2" />
                 </div>
                 <div className="map-info">
-                  <h4>CodeForge Solutions HQ</h4>
-                  <p>Near DYPCOE&I, Varale, Pune</p>
-                  <p style={{ marginTop: '0.5rem' }}>Maharashtra 410507, India</p>
+                  <h4>{copy.locationName}</h4>
+                  <p>{copy.address}</p>
+                  <p style={{ marginTop: '0.5rem' }}>{copy.city}</p>
                   <a
-                    href="https://maps.google.com"
+                    href={copy.mapUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="btn btn-primary"
                     style={{ marginTop: '1.5rem', display: 'inline-flex' }}
                   >
-                    Open in Maps <FiMapPin />
+                    {copy.mapButton} <FiMapPin />
                   </a>
                 </div>
               </div>

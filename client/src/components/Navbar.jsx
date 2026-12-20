@@ -1,20 +1,11 @@
+import { useContent } from '../data/content';
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { FiMenu, FiX, FiCode } from 'react-icons/fi';
 import './Navbar.css';
 
-const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/portfolio', label: 'Portfolio' },
-  { to: '/services', label: 'Services' },
-  { to: '/team', label: 'Team' },
-  { to: '/pricing', label: 'Pricing' },
-  { to: '/reviews', label: 'Reviews' },
-  { to: '/contact', label: 'Contact' },
-];
-
 export default function Navbar() {
+  const { navbarPage: copy, navLinks } = useContent();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -31,7 +22,7 @@ export default function Navbar() {
           <div className="logo-icon">
             <FiCode />
           </div>
-          <span>Code<span className="logo-accent">Forge</span></span>
+          <span>{copy.brand}<span className="logo-accent">{copy.accent}</span></span>
         </Link>
 
         <ul className={`navbar__links ${menuOpen ? 'navbar__links--open' : ''}`}>
@@ -49,14 +40,14 @@ export default function Navbar() {
           ))}
           <li className="navbar__cta-mobile">
             <Link to="/contact" className="btn btn-primary btn-sm" onClick={() => setMenuOpen(false)}>
-              Get Started
+              {copy.action}
             </Link>
           </li>
         </ul>
 
         <div className="navbar__actions">
           <Link to="/contact" className="btn btn-primary btn-sm navbar__cta-desktop">
-            Get Started
+            {copy.action}
           </Link>
           <button
             className="navbar__hamburger"

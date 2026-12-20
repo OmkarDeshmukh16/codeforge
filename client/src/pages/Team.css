@@ -9,6 +9,7 @@
 }
 
 .team-card {
+  position: relative;
   display: flex;
   flex-direction: row;
   border-radius: var(--radius-xl);
@@ -21,9 +22,10 @@
   backdrop-filter: blur(10px);
 }
 
-.team-card:hover {
+.team-card:hover,
+.team-card:focus-within {
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
-  border-color: rgba(var(--accent-color), 0.2);
+  border-color: var(--accent-color);
 }
 
 .team-card__header {
@@ -77,11 +79,36 @@
   margin-bottom: 0.25rem;
 }
 
+.team-card__portfolio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Extend the name link across the card, below the independent social links. */
+.team-card__portfolio::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.team-card__portfolio:focus-visible::after {
+  outline: 2px solid white;
+  outline-offset: -4px;
+  border-radius: var(--radius-xl);
+}
+
+.team-card__socials .social-link {
+  position: relative;
+  z-index: 3;
+}
+
 .team-card__role {
   display: block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--accent-color);
+  color: color-mix(in srgb, var(--accent-color) 60%, white);
   background: color-mix(in srgb, var(--accent-color) 10%, transparent);
   padding: 3px 10px;
   border-radius: var(--radius-full);
