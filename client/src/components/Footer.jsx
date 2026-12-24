@@ -3,8 +3,7 @@ import { useState } from 'react';
 import { request } from '../data/api';
 import SiteIcon from '../components/SiteIcon';
 import { Link } from 'react-router-dom';
-import { FiMail, FiPhone, FiMapPin, FiArrowRight } from 'react-icons/fi';
-import codeforgeLogo from '../assets/codeforge-logo.png';
+import { FiCode, FiMail, FiPhone, FiMapPin, FiArrowRight } from 'react-icons/fi';
 import './Footer.css';
 
 export default function Footer() {
@@ -46,11 +45,9 @@ export default function Footer() {
           {/* Brand */}
           <div className="footer__brand">
             <Link to="/" className="footer__logo">
-              <img
-                src={codeforgeLogo}
-                alt={`${copy.brand}${copy.accent} logo`}
-                className="logo-img"
-              />
+              <div className="logo-icon">
+                <FiCode />
+              </div>
               <span>{copy.brand}<span className="logo-accent">{copy.accent}</span> {copy.suffix}</span>
             </Link>
             <p className="footer__tagline">

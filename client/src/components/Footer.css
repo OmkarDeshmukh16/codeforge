@@ -61,7 +61,7 @@
   text-decoration: none;
 }
 
-.footer__logo .logo-img { width: 40px; height: 40px; }
+.footer__logo .logo-icon { width: 34px; height: 34px; font-size: 1rem; }
 .footer__logo .logo-accent { color: var(--primary-light); }
 
 .footer__tagline {
