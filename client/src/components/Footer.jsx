@@ -54,11 +54,21 @@ export default function Footer() {
               {copy.tagline}
             </p>
             <div className="footer__socials">
-              {socials.map(({ icon, href, label }) => (
-                <a key={label} href={href} aria-label={label} className="footer__social-link">
-                  <SiteIcon name={icon} size={16} />
-                </a>
-              ))}
+              {socials.map(({ icon, href, label }) => {
+                const isExternal = /^https?:\/\//i.test(href);
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    className="footer__social-link"
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                  >
+                    <SiteIcon name={icon} size={16} />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
