@@ -1,7 +1,8 @@
 import { useContent } from '../data/content';
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { FiMenu, FiX, FiCode } from 'react-icons/fi';
+import { FiMenu, FiX } from 'react-icons/fi';
+import codeforgeLogo from '../assets/codeforge-logo.png';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -19,9 +20,11 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
         <Link to="/" className="navbar__logo">
-          <div className="logo-icon">
-            <FiCode />
-          </div>
+          <img
+            src={codeforgeLogo}
+            alt={`${copy.brand}${copy.accent} logo`}
+            className="logo-img"
+          />
           <span>{copy.brand}<span className="logo-accent">{copy.accent}</span></span>
         </Link>
 
