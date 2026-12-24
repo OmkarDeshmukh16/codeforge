@@ -61,6 +61,15 @@
   text-decoration: none;
 }
 
+.footer__logo-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(37, 99, 235, 0.25);
+}
 .footer__logo .logo-icon { width: 34px; height: 34px; font-size: 1rem; }
 .footer__logo .logo-accent { color: var(--primary-light); }
 
