@@ -28,8 +28,8 @@
 .navbar__logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.4rem;
+  gap: 12px;
+  font-size: 1.75rem;
   font-weight: 800;
   color: white;
   transition: var(--transition);
@@ -40,8 +40,8 @@
 .navbar--scrolled .navbar__logo { color: var(--text-primary); }
 
 .navbar__logo-img {
-  width: 42px;
-  height: 42px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   object-fit: cover;
   display: block;
@@ -148,6 +148,8 @@
 
 /* Mobile */
 @media (max-width: 900px) {
+  .navbar__logo { font-size: 1.5rem; gap: 10px; }
+  .navbar__logo-img { width: 46px; height: 46px; }
   .navbar__hamburger { display: flex; }
   .navbar__cta-desktop { display: none; }
   .navbar__cta-mobile { display: block; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
